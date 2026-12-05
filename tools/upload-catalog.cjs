@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 /**
- * Upload tools/catalog-upload.json to the shared Brand Concierge backend via
+ * Upload tools/catalog-upload.json to the shared Brand Chat backend via
  * the brand-products edge function (it writes the embeddings). The FIRST
  * request replaces site_key=cuisinart's catalog; any further chunks append.
  * Only rows for site_key "cuisinart" are touched.

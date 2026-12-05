@@ -147,8 +147,8 @@ function buildSearch() {
     const q = form.q.value.trim();
     if (!q) return;
     form.q.value = '';
-    // Search is answered by the Brand Concierge (catalog-grounded), not a SERP.
-    import('../../scripts/brand-concierge-trigger.js').then(({ default: open }) => open(q));
+    // Search is answered by the Brand Chat (catalog-grounded), not a SERP.
+    import('../../scripts/brand-chat-trigger.js').then(({ default: open }) => open(q));
   });
   return form;
 }
@@ -185,7 +185,7 @@ function wireCart(a, count) {
   });
 }
 
-// "Ask Hollis" — Brand Concierge trigger, first in the utility row.
+// "Ask Hollis" — Brand Chat trigger, first in the utility row.
 function conciergeAction() {
   const li = document.createElement('li');
   const btn = document.createElement('button');
@@ -194,7 +194,7 @@ function conciergeAction() {
   btn.innerHTML = `${SPARKLE_SVG}<span class="a11y">Ask Hollis</span>`;
   btn.querySelector('svg').classList.add('header-icon');
   btn.addEventListener('click', async () => {
-    const { default: open } = await import('../../scripts/brand-concierge-trigger.js');
+    const { default: open } = await import('../../scripts/brand-chat-trigger.js');
     open();
   });
   li.append(btn);

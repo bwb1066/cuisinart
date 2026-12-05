@@ -1,8 +1,8 @@
 import { getMetadata } from './ak.js';
 
 /**
- * UI-agnostic Brand Concierge widget loader. Lazy-imports the shared,
- * multi-tenant widget (bwb1066/brand-concierge, GH Pages) on first call and
+ * UI-agnostic Brand Chat widget loader. Lazy-imports the shared,
+ * multi-tenant widget (bwb1066/brand-chat, GH Pages) on first call and
  * opens it — reuse this from whatever trigger element the target site's
  * header actually has room for (a sibling of an existing search icon, a
  * floating bubble, an inline block — the caller owns the UI).
@@ -15,8 +15,8 @@ import { getMetadata } from './ak.js';
  *                    the widget falls back to generic, off-brand responses.
  */
 
-const WIDGET_BASE = 'https://bwb1066.github.io/brand-concierge/widget/';
-const WIDGET_URL = `${WIDGET_BASE}brand-concierge.js?v=commerce3`;
+const WIDGET_BASE = 'https://bwb1066.github.io/brand-chat/widget/';
+const WIDGET_URL = `${WIDGET_BASE}brand-chat.js?v=commerce3`;
 
 // The shared backend's anon key — public by design (Supabase anon keys are
 // meant to be client-exposed; access is governed by RLS, not secrecy). Same
@@ -33,7 +33,7 @@ let chatModule = null;
  * Lazy-loads the widget (once) and opens it. Safe to call on every click.
  * @param {string} [query] optional first message to send (e.g. a header search)
  */
-export default async function openBrandConcierge(query) {
+export default async function openBrandChat(query) {
   if (!chatModule) {
     chatModule = await import(/* webpackIgnore: true */ WIDGET_URL);
     chatModule.init({

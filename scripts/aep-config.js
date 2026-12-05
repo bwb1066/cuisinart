@@ -25,7 +25,7 @@ export default {
   // Custom DOM event a chat/assistant widget on this site dispatches, with
   // detail: { role: 'assistant', prompt, recommendations }. Set to undefined
   // (or delete the line) if this site has no chat widget.
-  chatEventName: 'brand-concierge:message',
+  chatEventName: 'brand-chat:message',
 
   // AJO/Target decision scope label used by the demo panel's persona-switch
   // event. Purely a label for the inspector — doesn't need to exist as a
